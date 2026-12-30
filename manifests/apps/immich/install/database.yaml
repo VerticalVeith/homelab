@@ -5,6 +5,8 @@ metadata:
 spec:
   instances: 1
   imageName: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+  postgresUID: 999
+  postgresGID: 999
   # postgresql:
   #   shared_preload_libraries:
   #     - vchord.so
