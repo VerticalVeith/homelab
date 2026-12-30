@@ -7,9 +7,9 @@ spec:
   imageName: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
   postgresUID: 999
   postgresGID: 999
-  # postgresql:
-  #   shared_preload_libraries:
-  #     - vchord.so
+  postgresql:
+    shared_preload_libraries:
+      - vchord.so
   storage:
     size: 4Gi
     storageClass: local-data
@@ -20,11 +20,11 @@ spec:
         superuser: true
         login: true
 
-  # bootstrap:
-  #   initdb:
-  #     database: immich
-  #     postInitSQL:
-  #       - CREATE EXTENSION IF NOT EXISTS "vector";
-  #       - CREATE EXTENSION IF NOT EXISTS "vchord" CASCADE;
-  #       - CREATE EXTENSION IF NOT EXISTS "cube" CASCADE;
-  #       - CREATE EXTENSION IF NOT EXISTS "earthdistance" CASCADE;
+  bootstrap:
+    initdb:
+      database: immich
+      postInitSQL:
+        - CREATE EXTENSION IF NOT EXISTS "vector";
+        - CREATE EXTENSION IF NOT EXISTS "vchord" CASCADE;
+        - CREATE EXTENSION IF NOT EXISTS "cube" CASCADE;
+        - CREATE EXTENSION IF NOT EXISTS "earthdistance" CASCADE;
